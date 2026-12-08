@@ -1,9 +1,8 @@
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::{BufRead, BufReader};
+use aoc2026::read_utils::read_lines;
 
 fn main() {
-    let paths = read_robot_paths("inputs/day02.txt");
+    let paths = read_lines("inputs/day02.txt");
     for mut path in paths {
         let longest_possible = length_of_longest_path(&path);
         path.insert(0, 'r');
@@ -64,11 +63,4 @@ fn color_to_waypoint_index(color: char) -> i32 {
         'v' => 5,
         _ => panic!("Invalid color"),
     }
-}
-
-fn read_robot_paths(path: &str) -> Vec<String> {
-    let file = File::open(path).unwrap();
-    let reader = BufReader::new(file);
-    let lines: Result<Vec<String>, _> = reader.lines().collect();
-    lines.unwrap()
 }
