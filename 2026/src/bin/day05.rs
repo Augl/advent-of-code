@@ -8,7 +8,7 @@ fn main() {
     let instructions = parse_instructions(&lines[0]);
     let numbers_task_1 = find_all_possible_numbers(HashSet::from([0]), &instructions, 3, 9);
     println!("{:?}", numbers_task_1.iter().sum::<i32>());
-    let numbers_task_2 = find_all_possible_numbers(HashSet::from([0]), &instructions, 99, 4);
+    let numbers_task_2 = find_all_possible_numbers(HashSet::from([0]), &instructions, 20, 4);
     println!("{:?}", numbers_task_2.iter().sum::<i32>());
 }
 
